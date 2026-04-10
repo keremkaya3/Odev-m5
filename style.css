@@ -1,18 +1,17 @@
-/* Genel Ayarlar */
+/* Temel Ayarlar */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
     line-height: 1.6;
-    color: #333;
-    overflow-x: hidden;
+    background-color: #f9f9f9;
 }
 
-/* Navbar */
+/* Navigasyon Bölümü */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -20,144 +19,217 @@ body {
     padding: 20px 10%;
     background: #fff;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: bold;
-    color: #2563eb;
+    color: #6c63ff;
 }
 
 .nav-links {
-    list-style: none;
     display: flex;
-    gap: 30px;
+    list-style: none;
+}
+
+.nav-links li {
+    margin: 0 15px;
 }
 
 .nav-links a {
     text-decoration: none;
     color: #333;
     font-weight: 500;
-    transition: 0.3s;
 }
 
-.nav-links a:hover {
-    color: #2563eb;
+.login-btn {
+    padding: 8px 20px;
+    background: #6c63ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-/* Hero Bölümü ve Animasyon */
+/* Hero Bölümü */
 .hero {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 80px 10%;
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    min-height: 80vh;
+    padding: 60px 10%;
+    gap: 20px;
 }
 
 .hero-content {
-    max-width: 50%;
-    animation: fadeInUp 1s ease-out forwards;
+    flex: 1;
 }
 
 .hero-content h1 {
-    font-size: 3.5rem;
-    line-height: 1.2;
+    font-size: 3rem;
     margin-bottom: 20px;
-    color: #1e293b;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #666;
 }
 
 .hero-image {
-    max-width: 45%;
-    animation: float 4s ease-in-out infinite;
+    flex: 1;
 }
 
 .hero-image img {
     width: 100%;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-radius: 10px;
 }
 
-/* Animasyon Tanımları */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-    100% { transform: translateY(0px); }
-}
-
-/* Butonlar */
 .btn {
-    padding: 12px 30px;
+    padding: 12px 25px;
     border: none;
-    border-radius: 8px;
+    border-radius: 5px;
     cursor: pointer;
-    font-weight: 600;
-    transition: 0.3s;
     margin-right: 10px;
 }
 
-.primary { background: #2563eb; color: white; }
-.primary:hover { background: #1d4ed8; transform: scale(1.05); }
+.btn.primary { background: #6c63ff; color: white; }
+.btn.secondary { background: #e0e0e0; color: #333; }
 
-/* Özellikler ve Kartlar */
+/* Özellikler Bölümü */
 .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 10%;
+    gap: 20px;
+    background: #fff;
 }
 
 .feature-card {
+    flex: 1;
     text-align: center;
-    padding: 40px;
-    background: #fff;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    transition: 0.3s;
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    transform: scale(1.05);
 }
 
 .feature-card i {
-    font-size: 40px;
-    color: #2563eb;
-    margin-bottom: 20px;
+    font-size: 2.5rem;
+    color: #6c63ff;
+    margin-bottom: 15px;
 }
 
-/* Hizmetler */
+/* Hizmetler Grid */
+.services {
+    padding: 60px 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
 .services-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-    padding: 40px 10%;
+    display: flex;
+    flex-wrap: wrap; /* Grid benzeri yapı için wrap */
+    gap: 20px;
+    justify-content: center;
 }
 
 .service-card {
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
+    flex: 1 1 calc(25% - 20px); /* Desktopta 4 kart */
+    min-width: 250px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
 .service-card img {
     width: 100%;
-    height: 200px;
-    object-fit: cover;
+    border-radius: 5px;
+}
+
+.detail-btn {
+    margin-top: 15px;
+    padding: 5px 15px;
+    background: none;
+    border: 1px solid #6c63ff;
+    color: #6c63ff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Footer Bölümü */
+footer {
+    background: #333;
+    color: white;
+    padding: 50px 10% 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-col { flex: 1; }
+
+.footer-col h4 { margin-bottom: 20px; }
+
+.footer-col ul { list-style: none; }
+
+.footer-col ul li a { color: #ccc; text-decoration: none; }
+
+.copyright {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid #555;
+    padding-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* --- Responsive (Mobil) Tasarım --- */
+
+@media (max-width: 768px) {
+    /* Navbar Dikey */
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Hero Dikey */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image { order: 2; }
+    .hero-content { order: 1; }
+
+    /* Özellikler Tek Kart */
+    .features {
+        flex-direction: column;
+    }
+
+    /* Hizmetler Tek Kart */
+    .service-card {
+        flex: 1 1 100%;
+    }
+
+    /* Footer Dikey */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
 }
